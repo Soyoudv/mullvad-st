@@ -60,7 +60,7 @@ remove_line(){
   input=($line_to_remove)
   case ${input[0]} in
     "cmd"|"prg")
-      echo -e "tried to remove a line with invalid arguments: \e[91m$line_to_remove\e[0m\n\e[92mLine must start with 'cmd' or 'prg' followed by the app name and optional arguments.\e[0m"
+      echo -e "tried to remove a line with invalid arguments: \e[91m$line_to_remove\e[0m\n\e[91mOption -r works with the program name only, not "prg" or "cmd"\e[0m"
       exit 1
     ;;
     *)
