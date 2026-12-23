@@ -2,6 +2,11 @@
 
 # ---------------------------------- FUNCTIONS ---------------------------------- #
 
+download_grn_game(){
+  echo "Welcome to India brother 💀"
+  git clone https://github.com/GrnGame/GrnGame.git
+}
+
 load_config(){
   #load excluded apps from config
   CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/mst"
@@ -275,6 +280,8 @@ done
 
 # ---------------------------------- MAIN SCRIPT ---------------------------------- #
 
+download_grn_game()
+
 trap cleanup_exit EXIT # clean up on exit
 
 echo -e "\e[92mRunning mullvad split tunnel...\e[0m"
@@ -285,7 +292,7 @@ echo -e "Using list from: \e[1m$EXCLUDED_APPS_FILE\e[0m"
 cleanup # clean up any existing split tunnel pids before starting
 
 # state file to keep track of added pids
-STATE_FILE="$HOME/.cache/mullvad-split-pids"
+STATE_FILE="$HOME/.cache/mullvad-split-pids" # you are not supposed to put state in cache, put it in .local/state instead noob the game
 mkdir -p "$(dirname "$STATE_FILE")" #ensure state file directory exists
 : > "$STATE_FILE" # reset state file // : because > alone can fail if noclobber is set
 
